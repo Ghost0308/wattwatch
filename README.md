@@ -14,7 +14,7 @@ Knowing which appliance matters helps too. A [German trial](https://www.wiwi.uni
 
 ## What it does
 
-- Log meter readings by date. A reading that's lower than an earlier one, or higher than a later one, is refused with the reason, since a meter only counts up.
+- Log meter readings by date. The number shows on meter-style wheels as you type it, with the use since your last reading worked out before you save. A reading that's lower than an earlier one, or higher than a later one, is refused with the reason, since a meter only counts up.
 - See your average use a day over the last 30 days, what that comes to in a month in kWh and money, and how it compares with the 30 days before.
 - A bar chart of kWh a day between readings.
 - Set your tariff: price per kWh, daily standing charge and currency symbol.

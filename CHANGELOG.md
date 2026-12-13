@@ -1,5 +1,13 @@
 # wattwatch Changelog
 
+## Unreleased
+
+- New look, taken from the meter itself. Numbers sit on black digit wheels with the tenths on a red wheel and a decimal point between them, and the top of each screen is the safety yellow of electrical labels. Sections are set off by heavy rules instead of boxes, and colour only means something: red for using more, green for using less.
+- Adding a reading shows the number on meter wheels as you type it, so you can check it against the meter at a glance. It also works out the use since your last reading before you save, and has Today and Yesterday buttons for the date.
+- The usage chart marks the newest stretch and draws the average across the bars. Each reading in the list says how much was used since the one before.
+- Appliances get a split bar of where the measured use goes, with each one's share in large type.
+- Buttons have a visible focus ring for keyboard use on the web that doesn't show after a mouse click, and the tab bar marks the current tab with weight and a rule, not colour alone.
+
 ## 0.1.0 - 2026-12-13
 
 The first version.

@@ -3,7 +3,8 @@ import { Pressable, Text, View } from "react-native";
 import { saveTariff } from "../db/store";
 import { parseTariff } from "../lib/forms";
 import { Field } from "./Field";
-import { colors, ui } from "./theme";
+import { Band, Body, Section } from "./Layout";
+import { colors, pressable, ui } from "./theme";
 import type { HomeData } from "./useHomeData";
 
 export function SettingsScreen({ data }: { data: HomeData }) {
@@ -32,47 +33,50 @@ export function SettingsScreen({ data }: { data: HomeData }) {
   };
 
   return (
-    <View style={ui.screen}>
-      <View style={ui.card}>
-        <Text style={ui.heading} accessibilityRole="header">
+    <View>
+      <Band>
+        <Text style={ui.title} accessibilityRole="header">
           Your tariff
         </Text>
-        <Text style={ui.muted}>Both numbers are on your electricity bill.</Text>
-        <Field
-          label="Price per kWh"
-          value={unitRate}
-          onChange={setUnitRate}
-          keyboardType="decimal-pad"
-          maxLength={8}
-        />
-        <Field
-          label="Standing charge per day"
-          hint="The fixed daily amount. Use 0 if your bill doesn't have one."
-          value={standing}
-          onChange={setStanding}
-          keyboardType="decimal-pad"
-          maxLength={8}
-        />
-        <Field label="Currency symbol" value={currency} onChange={setCurrency} maxLength={4} />
-        {message ? (
-          <Text
-            style={message.error ? ui.error : [ui.body, { color: colors.accent }]}
-            accessibilityRole="alert"
-          >
-            {message.text}
+        <Text style={ui.body}>Both numbers are on your electricity bill.</Text>
+      </Band>
+      <Body>
+        <View style={{ gap: 16 }}>
+          <Field
+            label="Price per kWh"
+            value={unitRate}
+            onChange={setUnitRate}
+            keyboardType="decimal-pad"
+            maxLength={8}
+          />
+          <Field
+            label="Standing charge per day"
+            hint="The fixed daily amount. Use 0 if your bill doesn't have one."
+            value={standing}
+            onChange={setStanding}
+            keyboardType="decimal-pad"
+            maxLength={8}
+          />
+          <Field label="Currency symbol" value={currency} onChange={setCurrency} maxLength={4} />
+          {message ? (
+            <Text
+              style={message.error ? ui.error : [ui.body, ui.strong, { color: colors.less }]}
+              accessibilityRole="alert"
+            >
+              {message.text}
+            </Text>
+          ) : null}
+          <Pressable style={pressable(ui.button)} onPress={save} accessibilityRole="button">
+            <Text style={ui.buttonText}>Save tariff</Text>
+          </Pressable>
+        </View>
+        <Section title="Your data">
+          <Text style={ui.body}>
+            Everything stays on this device. wattwatch has no account, no server and no analytics, and nothing
+            you enter is sent anywhere.
           </Text>
-        ) : null}
-        <Pressable style={ui.button} onPress={save} accessibilityRole="button">
-          <Text style={ui.buttonText}>Save tariff</Text>
-        </Pressable>
-      </View>
-      <View style={ui.card}>
-        <Text style={ui.heading}>Your data</Text>
-        <Text style={ui.body}>
-          Everything stays on this device. wattwatch has no account, no server and no analytics, and nothing
-          you enter is sent anywhere.
-        </Text>
-      </View>
+        </Section>
+      </Body>
     </View>
   );
 }

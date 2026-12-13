@@ -50,7 +50,7 @@ npm run lint
 npm run test:coverage   # fails below the thresholds in vitest.config.mts
 ```
 
-The usage, tariff, appliance and form logic in `src/lib` is plain TypeScript with no React Native imports, so it's tested directly. The database code in `src/db/store.ts` talks to a small slice of expo-sqlite's API, and the tests run its real SQL against Node's built-in `node:sqlite`. CI does all of that on Node 22 and 24, builds the web version and checks it's served with the right headers, and runs `npm audit`, `npm audit signatures`, zizmor and gitleaks, plus CodeQL and OpenSSF Scorecard once the repo is public.
+The usage, tariff, appliance and form logic in `src/lib` is plain TypeScript with no React Native imports, so it's tested directly. The database code in `src/db/store.ts` talks to a small slice of expo-sqlite's API, and the tests run its real SQL against Node's built-in `node:sqlite`. CI does all of that on Node 22 and 24, builds the web version and checks it's served with the right headers, and runs `npm audit`, `npm audit signatures`, zizmor and gitleaks, plus CodeQL and OpenSSF Scorecard.
 
 ## License
 

@@ -22,7 +22,7 @@ Out of scope: anyone who can unlock your phone or read the browser's storage for
 
 ## Reporting a problem
 
-Please don't open a public issue for a security problem. Once the repository is public, report it privately through GitHub instead:
+Please don't open a public issue for a security problem. Report it privately through GitHub instead:
 
 https://github.com/Ghost0308/wattwatch/security/advisories/new
 

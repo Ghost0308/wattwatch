@@ -20,7 +20,7 @@ export const LIMITS = {
 } as const;
 
 /** A non-negative decimal like "12345.6". Commas aren't accepted, so "1,234" can't be misread. */
-function parseNumber(text: string): number | null {
+export function parseNumber(text: string): number | null {
   const trimmed = text.trim();
   if (!/^\d+(\.\d+)?$/.test(trimmed)) return null;
   return Number(trimmed);

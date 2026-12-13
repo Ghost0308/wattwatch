@@ -1,65 +1,119 @@
-import { StyleSheet } from "react-native";
+import { Platform, type PressableStateCallbackType, StyleSheet, type ViewStyle } from "react-native";
 
-// Colours picked for contrast: body text on the background is above 12:1, and
-// the accent and danger colours used for text are above 4.5:1 on white.
+// wattwatch looks like the thing you read it from: an electricity meter. Numbers
+// sit on black digit wheels with the tenths on a red one, and the top band is the
+// safety yellow of electrical labels. Colour otherwise only means something: red
+// for using more, green for using less.
+//
+// Contrast: body text on the page is above 12:1, muted text above 6:1, and black
+// on the yellow band above 11:1.
 export const colors = {
-  background: "#F5F7F4",
-  surface: "#FFFFFF",
-  text: "#14201A",
-  muted: "#4F5D55",
-  border: "#D5DDD8",
-  accent: "#1B6B45",
-  accentSoft: "#DCEFE3",
-  danger: "#A3261A",
-  bar: "#2F8F5E",
+  page: "#F2F2EE",
+  paper: "#FFFFFF",
+  ink: "#16181A",
+  muted: "#565C57",
+  line: "#D6D8D2",
+  band: "#F5C400",
+  wheel: "#111111",
+  wheelEdge: "#3A3A3A",
+  wheelText: "#FFFFFF",
+  tenths: "#C8102E",
+  more: "#B3261E",
+  less: "#1D7A3E",
+  focus: "#1F5FD1",
 } as const;
 
+export const MAX_WIDTH = 640;
+
+// On the web, Pressable reports focus after a mouse click too. The ring is only
+// for keyboard users, so track which was used last, like :focus-visible does.
+let usingKeyboard = false;
+if (Platform.OS === "web" && typeof document !== "undefined") {
+  document.addEventListener(
+    "keydown",
+    () => {
+      usingKeyboard = true;
+    },
+    true,
+  );
+  document.addEventListener(
+    "pointerdown",
+    () => {
+      usingKeyboard = false;
+    },
+    true,
+  );
+}
+
+/** A visible focus ring for keyboard users on the web, and a pressed state everywhere. */
+export function pressable(base: ViewStyle | ViewStyle[]) {
+  return ({ pressed, focused }: PressableStateCallbackType & { focused?: boolean }): ViewStyle[] => {
+    const out: ViewStyle[] = Array.isArray(base) ? [...base] : [base];
+    if (pressed) out.push({ opacity: 0.75 });
+    if (focused && usingKeyboard) {
+      out.push({
+        outlineColor: colors.focus,
+        outlineStyle: "solid",
+        outlineWidth: 3,
+        outlineOffset: 2,
+      } as ViewStyle);
+    }
+    return out;
+  };
+}
+
 export const ui = StyleSheet.create({
-  screen: { padding: 16, gap: 16 },
-  card: {
-    backgroundColor: colors.surface,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: 16,
-    gap: 8,
-  },
-  title: { fontSize: 22, fontWeight: "700", color: colors.text },
-  heading: { fontSize: 17, fontWeight: "700", color: colors.text },
-  body: { fontSize: 15, color: colors.text, lineHeight: 21 },
+  title: { fontSize: 28, fontWeight: "800", color: colors.ink, letterSpacing: -0.5 },
+  heading: { fontSize: 18, fontWeight: "800", color: colors.ink },
+  body: { fontSize: 16, color: colors.ink, lineHeight: 23 },
   muted: { fontSize: 14, color: colors.muted, lineHeight: 20 },
-  big: { fontSize: 30, fontWeight: "700", color: colors.text },
-  label: { fontSize: 14, fontWeight: "600", color: colors.text },
+  strong: { fontWeight: "700" },
+  label: { fontSize: 15, fontWeight: "700", color: colors.ink },
   input: {
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 8,
+    borderWidth: 2,
+    borderColor: colors.ink,
+    borderRadius: 6,
     paddingHorizontal: 12,
-    paddingVertical: 10,
-    fontSize: 16,
-    color: colors.text,
-    backgroundColor: colors.surface,
+    paddingVertical: 11,
+    fontSize: 18,
+    color: colors.ink,
+    backgroundColor: colors.paper,
   },
+  bigInput: { fontSize: 28, fontWeight: "700", fontVariant: ["tabular-nums"], letterSpacing: 2 },
   button: {
-    backgroundColor: colors.accent,
-    borderRadius: 8,
+    backgroundColor: colors.band,
+    borderWidth: 2,
+    borderColor: colors.ink,
+    borderRadius: 6,
     paddingVertical: 12,
-    paddingHorizontal: 16,
+    paddingHorizontal: 18,
     alignItems: "center",
-    minHeight: 44,
     justifyContent: "center",
+    minHeight: 50,
   },
-  buttonText: { color: "#FFFFFF", fontSize: 16, fontWeight: "700" },
-  secondaryButton: {
-    borderRadius: 8,
+  buttonText: { color: colors.ink, fontSize: 17, fontWeight: "800" },
+  darkButton: {
+    backgroundColor: colors.ink,
+    borderRadius: 6,
+    paddingVertical: 12,
+    paddingHorizontal: 18,
+    alignItems: "center",
+    justifyContent: "center",
+    minHeight: 50,
+    alignSelf: "flex-start",
+  },
+  darkButtonText: { color: colors.paper, fontSize: 17, fontWeight: "800" },
+  chip: {
+    borderRadius: 6,
     paddingVertical: 8,
     paddingHorizontal: 12,
-    borderWidth: 1,
-    borderColor: colors.border,
+    borderWidth: 2,
+    borderColor: colors.line,
+    backgroundColor: colors.paper,
     minHeight: 44,
     justifyContent: "center",
   },
-  secondaryText: { color: colors.text, fontSize: 14, fontWeight: "600" },
-  error: { color: colors.danger, fontSize: 14, fontWeight: "600" },
+  chipText: { color: colors.ink, fontSize: 15, fontWeight: "700" },
+  error: { color: colors.more, fontSize: 15, fontWeight: "700" },
   row: { flexDirection: "row", alignItems: "center", gap: 12 },
 });
